@@ -31,7 +31,8 @@
         {"Atom":{"name":"name","edm_type":"Edm.String","label":"Name","max_length":255}},
         {"Atom":{"name":"email","edm_type":"Edm.String","label":"E-Mail","max_length":255}},
         {"Atom":{"name":"phone","edm_type":"Edm.String","label":"Telefon","max_length":50}},
-        {"Atom":{"name":"role","edm_type":"Edm.String","label":"Rolle","max_length":100}}
+        {"Atom":{"name":"role","edm_type":"Edm.String","label":"Rolle","max_length":100}},
+        {"Atom":{"name":"birthdate","edm_type":"Edm.Date","label":"Geburtsdatum"}}
       ],
       "package": "workbench",
       "type_name": "Ansprechpartner",
@@ -82,6 +83,17 @@
         {"facet": "General", "fields":["name"]},
         {"facet": "description", "title":"Beschreibung"},
         {"facet": "Default", "title": "Weitere Angaben"}
+      ],
+      "actions": [
+        {"header": true, "label": "Starten", "list":true, "name":"start"},
+        {"header": true, "label": "Abschließen", "list":true, "name":"finalize"},
+        {"header": true, "label": "Abbrechen", "list":true, "name":"cancel"}
+      ],
+      "list_views": [
+        {
+          "name": "default",
+          "columns": [ "name", "status" ]
+        }
       ],
       "package": "workbench",
       "type_name": "Aufgabe",
