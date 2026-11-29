@@ -23,7 +23,16 @@
       ],
       "package": "workbench",
       "type_name": "Kunde",
-      "type_name_plural": "Kunden"
+      "type_name_plural": "Kunden",
+      "list_views": [
+        {
+          "name": "default",
+          "columns": [ {"field":"name"},
+                       {"field":"city", "width": "10em"},
+                       {"field":"website", "width": "20em"},
+                       {"field":"_Projects/name"} ]
+        }
+      ]
     },
     {
       "name": "Contact",
