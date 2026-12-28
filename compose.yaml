@@ -23,13 +23,13 @@ services:
     image: quay.io/oauth2-proxy/oauth2-proxy:v7.6.0
     restart: unless-stopped
     environment:
-      # OAUTH2_PROXY_PROVIDER: github
-      OAUTH2_PROXY_PROVIDER: oidc
-      OAUTH2_PROXY_OIDC_ISSUER_URL: https://${SAP_IAS_TENANT}.ondemand.com
+      OAUTH2_PROXY_PROVIDER: github
+      #OAUTH2_PROXY_PROVIDER: oidc
+      #OAUTH2_PROXY_OIDC_ISSUER_URL: https://${SAP_IAS_TENANT}.ondemand.com
       OAUTH2_PROXY_CLIENT_ID: ${CLIENT_ID}
       OAUTH2_PROXY_CLIENT_SECRET: ${CLIENT_SECRET}
       OAUTH2_PROXY_SCOPE: "openid email profile"
-      OAUTH2_PROXY_OIDC_EMAIL_CLAIM: email
+      #OAUTH2_PROXY_OIDC_EMAIL_CLAIM: email
       OAUTH2_PROXY_COOKIE_SECRET: ${COOKIE_SECRET}
       OAUTH2_PROXY_COOKIE_SECURE: "false"
       # OAUTH2_PROXY_COOKIE_DOMAINS: ${DOMAIN}
