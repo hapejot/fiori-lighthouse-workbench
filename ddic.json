@@ -300,7 +300,8 @@
         {"code":"open","label":"Offen","sort":1},
         {"code":"in_progress","label":"In Arbeit","sort":2},
         {"code":"waiting","label":"Wartet","sort":3},
-        {"code":"done","label":"Erledigt","sort":4}
+        {"code":"done","label":"Erledigt","sort":4},
+        {"code":"cancelled","label":"Abgebrochen","sort":5}
       ]
     },
     {
