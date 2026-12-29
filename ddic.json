@@ -208,19 +208,73 @@
     }
   ],
   "relationships": [
-    {"name":"customer_contacts","many":"Contact","many_label":"Kunde","many_property":"customer","one":"Customer","one_field":"_Contacts","one_label":"Ansprechpartner","package":"workbench","owned":true},
+    {"name":"customer_contacts","many":"Contact","many_label":"Kunde","many_property":"customer","one":"Customer","one_field":"_Contacts","one_label":"Ansprechpartner","package":"workbench","owned":false},
     {"name":"customer_projects","many":"Project","many_label":"Kunde","many_property":"customer","one":"Customer","one_field":"_Projects","one_label":"Projekte","package":"workbench"},
     {"name":"contact_prim_projects","many":"Project","many_label":"Primärer Ansprechpartner","many_property":"primary_contact","one":"Contact","one_field":"_Projects","one_label":"Projekte","package":"workbench","value_list_source":{"entity":"ProjectMember","key_property":"contact","use_local_draft":true},"value_list_filters":[{"local_property":"ID","target_property":"project"}]},
-    {"name":"project_tasks","many":"Task","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Tasks","one_label":"Aufgaben","package":"workbench","owned":true},
-    {"name":"project_notes","many":"Note","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Notes","one_label":"Notizen","package":"workbench","owned":true},
+    {"name":"project_tasks","many":"Task","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Tasks","one_label":"Aufgaben","package":"workbench","owned":false},
+    {"name":"project_notes","many":"Note","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Notes","one_label":"Notizen","package":"workbench","owned":false},
     {"name":"project_articles","many":"Article","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Articles","one_label":"Wissensartikel","package":"workbench"},
-    {"name":"project_devobjects","many":"DevObject","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_DevObjects","one_label":"Entwicklungsobjekte","package":"workbench","owned":true},
+    {"name":"project_devobjects","many":"DevObject","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_DevObjects","one_label":"Entwicklungsobjekte","package":"workbench","owned":false},
     {"name":"project_releases","many":"Release","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Releases","one_label":"Releases","package":"workbench"},
     {"name":"project_appointments","many":"Appointment","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Appointments","one_label":"Termine","package":"workbench"},
     {"name":"project_times","many":"TimeEntry","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_TimeEntries","one_label":"Zeiten","package":"workbench"},
-    {"name":"project_members","many":"ProjectMember","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Members","one_label":"Mitglieder","package":"workbench","owned":true},
+    {"name":"project_members","many":"ProjectMember","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Members","one_label":"Mitglieder","package":"workbench","owned":false},
     {"name":"contact_project","many":"ProjectMember","many_label":"Kontakt","many_property":"contact","one":"Contact","one_field":"_Memberships","one_label":"Projektmitgliedschaften","package":"workbench"},
     {"name":"contact_appointments","many":"Appointment","many_label":"Ansprechpartner","many_property":"contact","one":"Contact","one_field":"_Appointments","one_label":"Termine","package":"workbench"}
+  ],
+
+  "roles": [
+    {
+      "name": "reader-org",
+      "label": "Nur lesen",
+      "grants": [
+        { "entity": "*", "read": "org" },
+        { "entity": "SystemUser", "read": "all" }
+      ]
+    },
+    {
+      "name": "reader-all",
+      "label": "Nur lesen",
+      "grants": [
+        { "entity": "*", "read": "all" },
+        { "entity": "SystemUser", "read": "all" }
+      ]
+    },
+    {
+      "name": "basis",
+      "label": "Basis",
+      "grants": [
+        { "entity": "Project", "read": "all" },
+        { "entity": "Article", "read": "all" },
+        { "entity": "Release", "read": "all" },
+        { "entity": "Appointment", "read": "all" },
+        { "entity": "TimeEntry", "read": "all" },
+        { "entity": "SystemUser", "read": "all" },
+        { "entity": "Customer", "read": "all", "create": "own", "update": "org" },
+        { "entity": "Contact", "read": "org", "create": "own", "update": "org", "delete": "own" }
+      ]
+    },
+    {
+      "name": "power",
+      "label": "Power User",
+      "grants": [
+        { "entity": "Project", "read": "all" },
+        { "entity": "Article", "read": "all" },
+        { "entity": "Release", "read": "all" },
+        { "entity": "Appointment", "read": "all" },
+        { "entity": "TimeEntry", "read": "all" },
+        { "entity": "SystemUser", "read": "all" },
+        { "entity": "Customer", "read": "all", "create": "org", "update": "org", "delete": "org" },
+        { "entity": "Contact", "read": "org", "create": "org", "update": "org", "delete": "org" }
+      ]
+    },
+    {
+      "name": "importer",
+      "label": "Datenimport",
+      "grants": [
+        { "entity": "JsonImport", "read": "all", "actions": { "import": "all" } }
+      ]
+    }
   ],
   "value_lists": [
     {
