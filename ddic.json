@@ -94,9 +94,12 @@
         {"facet": "Default", "title": "Weitere Angaben"}
       ],
       "actions": [
-        {"header": true, "label": "Starten", "list":true, "name":"start"},
-        {"header": true, "label": "Abschließen", "list":true, "name":"finalize"},
-        {"header": true, "label": "Abbrechen", "list":true, "name":"cancel"}
+        {"header": true, "label": "Starten", "list":true, "name":"start",
+         "available_if": {"field": "status", "in": ["open", "waiting", null]}},
+        {"header": true, "label": "Abschließen", "list":true, "name":"finalize",
+         "available_if": {"field": "status", "in": ["in_progress"]}},
+        {"header": true, "label": "Abbrechen", "list":true, "name":"cancel",
+         "available_if": {"field": "status", "in": ["open", "waiting", "in_progress", null]}}
       ],
       "list_views": [
         {
