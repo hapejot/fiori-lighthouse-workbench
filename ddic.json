@@ -218,7 +218,7 @@
     {"name":"project_releases","many":"Release","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Releases","one_label":"Releases","package":"workbench"},
     {"name":"project_appointments","many":"Appointment","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Appointments","one_label":"Termine","package":"workbench"},
     {"name":"project_times","many":"TimeEntry","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_TimeEntries","one_label":"Zeiten","package":"workbench"},
-    {"name":"project_members","many":"ProjectMember","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Members","one_label":"Mitglieder","package":"workbench","owned":false},
+    {"name":"project_members","many":"ProjectMember","many_label":"Projekt","many_property":"project","one":"Project","one_field":"_Members","one_label":"Mitglieder","package":"workbench","owned":true},
     {"name":"contact_project","many":"ProjectMember","many_label":"Kontakt","many_property":"contact","one":"Contact","one_field":"_Memberships","one_label":"Projektmitgliedschaften","package":"workbench"},
     {"name":"contact_appointments","many":"Appointment","many_label":"Ansprechpartner","many_property":"contact","one":"Contact","one_field":"_Appointments","one_label":"Termine","package":"workbench"}
   ],
@@ -245,6 +245,9 @@
       "label": "Basis",
       "grants": [
         { "entity": "Project", "read": "all" },
+        { "entity": "Task", "read": "all" },
+        { "entity": "Note", "read": "all" },
+        { "entity": "DevObject", "read": "all" },
         { "entity": "Article", "read": "all" },
         { "entity": "Release", "read": "all" },
         { "entity": "Appointment", "read": "all" },
@@ -259,6 +262,9 @@
       "label": "Power User",
       "grants": [
         { "entity": "Project", "read": "all" },
+        { "entity": "Task", "read": "all" },
+        { "entity": "Note", "read": "all" },
+        { "entity": "DevObject", "read": "all" },
         { "entity": "Article", "read": "all" },
         { "entity": "Release", "read": "all" },
         { "entity": "Appointment", "read": "all" },
