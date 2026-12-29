@@ -245,13 +245,13 @@
       "label": "Basis",
       "grants": [
         { "entity": "Project", "read": "all" },
-        { "entity": "Task", "read": "all" },
+        { "entity": "Task", "read": "all", "create": "own", "update": "org", "actions": { "*": "org" } },
         { "entity": "Note", "read": "all" },
         { "entity": "DevObject", "read": "all" },
         { "entity": "Article", "read": "all" },
         { "entity": "Release", "read": "all" },
         { "entity": "Appointment", "read": "all" },
-        { "entity": "TimeEntry", "read": "all" },
+        { "entity": "TimeEntry", "read": "all", "create": "own", "update": "own", "delete": "own" },
         { "entity": "SystemUser", "read": "all" },
         { "entity": "Customer", "read": "all", "create": "own", "update": "org" },
         { "entity": "Contact", "read": "org", "create": "own", "update": "org", "delete": "own" }
